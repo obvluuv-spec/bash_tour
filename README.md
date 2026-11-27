@@ -46,23 +46,15 @@ Before executing the Git commands, the script asks the user for confirmation.
 
 ### Features
 
-Takes a commit message as a command-line argument.
-
-Checks whether a commit message was provided.
-
-Asks for confirmation before executing Git commands.
-
-Uses git add . to stage all changes.
-
-Uses git commit to create a commit with the provided message.
-
-Uses git push to push changes to the remote repository.
-
-Uses && to execute commands only if the previous command was successful.
-
-Cancels the operation if the user does not confirm.
-
-Returns an error status (exit 1) if no commit message is provided.
+-Takes a commit message as a command-line argument.
+- Checks whether a commit message was provided.
+- Asks for confirmation before executing Git commands.
+- Uses git add . to stage all changes.
+- Uses git commit to create a commit with the provided message.
+- Uses git push to push changes to the remote repository.
+- Uses && to execute commands only if the previous command was successful.
+- Cancels the operation if the user does not confirm.
+- Returns an error status (exit 1) if no commit message is provided.
 
 ### Usage
 
@@ -73,7 +65,7 @@ chmod +x git_push.sh
 2. Run the script with a commit message:
 ```
 ./git_push.sh "Added new features"
-``
+```
 3. Confirm the operation by entering y or Y.
 
 4. The script will:
