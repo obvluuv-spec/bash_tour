@@ -1,22 +1,30 @@
 #!/bin/bash
 
-filename=$1
+filename=$@
+
 
 # Stop if no filename was given
 if [[ -z "$filename" ]]; then
-    echo "Usage: $0 <filename>"
+    echo "Usage: $0 <filename> [more filenames..]"
     exit 1
 fi
 
-# Never touch a file that already exists
-if [[ -e "$filename" ]]; then
-    echo "Error: '$filename' already exists, not overwriting it"
-    exit 1
-fi
+status=0
+for f in "$@"; do
 
-if touch "$filename"; then
-    echo "The file '$filename' is created"
-else
-    echo "Error: could not create '$filename'"
-    exit 1
-fi
+
+    # Never touch a file that already exists
+    if [[ -e "$f" ]]; then
+        echo "Error: '$f' already exists, not overwriting it"
+        status=1
+        continue
+    fi
+
+    if touch "$f"; then
+        echo "The file '$f' is created"
+    else
+        echo "Error: could not create '$f'"
+        status=1
+    fi
+done
+exit $status

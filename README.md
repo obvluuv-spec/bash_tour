@@ -6,14 +6,17 @@ ___
 ## File Creator Script
 
 ### Description
-This Bash script creates a new empty file with the filename you pass to it. Before creating the file, it checks whether a file with the same name already exists.
+This Bash script creates new empty files with the filenames you pass to it. It loops over all arguments and checks for each one whether a file with the same name already exists.
 
 ### Features
-- Takes the filename as a command-line argument.
+- Takes one or more filenames as command-line arguments.
 - Shows a usage message and exits with an error (exit 1) if no filename is given.
-- Checks if the filename already exists.
-- Creates the file if it does not exist.
-- Never overwrites an existing file: it prints an error and exits instead.
+- Checks if each filename already exists and prints an error if it does.
+- Creates the files that do not exist yet.
+- Goes on with the next file if there is an error, and exits with status 1 at the end.
+
+### Known Issues
+- Filenames starting with `-` are not supported.
 
 ### Usage
 
@@ -23,10 +26,11 @@ This Bash script creates a new empty file with the filename you pass to it. Befo
    chmod +x cr_file.sh
    ```
 
-2. Run the script with the filename:
+2. Run the script with one or more filenames:
 
    ```bash
    ./cr_file.sh notes.txt
+   ./cr_file.sh notes.txt todo.txt "my file.txt"
    ```
 
 ### Requirements
