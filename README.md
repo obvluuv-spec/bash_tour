@@ -40,26 +40,30 @@ ___
 
 ## Git Push, Commit, Add All
 
-
 ### Description
 
 This Bash script automates the basic Git workflow. It stages all changes, creates a commit with a user-defined commit message and pushes the changes to the remote repository.
 
-Before executing the Git commands, the script asks the user for confirmation.
+Before executing the Git commands, the script asks the user for confirmation. On the `main` branch it shows an extra warning first.
 
 ### Features
 
 - Takes a commit message as a command-line argument.
 - Checks whether a commit message was provided, before asking anything.
+- Shows the current branch and asks for confirmation. On `main` it shows a warning first.
 - Stops if there is nothing to commit.
 - Shows the changed files (`git status --short`) so you can check them.
-- Asks for confirmation before executing Git commands.
-- Uses git add . to stage all changes.
-- Uses git commit to create a commit with the provided message.
-- Uses git push to push changes to the remote repository.
-- Uses && to execute commands only if the previous command was successful.
+- Asks for a final confirmation before executing Git commands.
+- Uses `git add .` to stage all changes.
+- Uses `git commit` to create a commit with the provided message.
+- Uses `git push` to push changes to the remote repository.
+- Uses `&&` to execute commands only if the previous command was successful.
 - Cancels the operation if the user does not confirm.
 - Returns an error status (exit 1) if no commit message is provided.
+
+### Known Issues
+
+- The script does not check whether you are inside a Git repository. Outside a repository, Git prints an error, and the script then prints "Nothing to commit" and exits with 0.
 
 ### Usage
 
@@ -71,9 +75,11 @@ chmod +x push_all.sh
 ```bash
 ./push_all.sh "Added new features"
 ```
-3. Check the list of changed files, then confirm by entering y or Y.
+3. The script shows the current branch and asks for confirmation. Enter `y` to continue. On `main` you get a warning first.
 
-4. The script will:
+4. Check the list of changed files, then confirm again with `y` or `Y`.
+
+5. The script does the following:
 
 - Stage all changes.
 
@@ -81,7 +87,7 @@ chmod +x push_all.sh
 
 - Push the commit to the remote repository.
 
-If you enter anything other than y or Y, the operation will be cancelled.
+If you enter anything other than `y` or `Y` at the final confirmation, the operation is cancelled.
 
 ### Requirements
 
