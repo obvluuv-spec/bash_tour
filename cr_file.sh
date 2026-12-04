@@ -1,12 +1,22 @@
-#! /bin/bash/
+#!/bin/bash
 
 filename=$1
 
-if [ -f "$filename" ] && [ -w "$filename" ]
-then
-        echo "the filename already exists" > $filename
+# Stop if no filename was given
+if [[ -z "$filename" ]]; then
+    echo "Usage: $0 <filename>"
+    exit 1
+fi
 
+# Never touch a file that already exists
+if [[ -e "$filename" ]]; then
+    echo "Error: '$filename' already exists, not overwriting it"
+    exit 1
+fi
+
+if touch "$filename"; then
+    echo "The file '$filename' is created"
 else
-        touch "$filename"
-        echo "the file is created" > $filename
+    echo "Error: could not create '$filename'"
+    exit 1
 fi

@@ -5,16 +5,17 @@ ___
 
 ## File Creator Script
 
-## Description
-This Bash script creates a new file with a user-defined filename. Before creating the file, it checks whether a file with the same name already exists.
+### Description
+This Bash script creates a new empty file with the filename you pass to it. Before creating the file, it checks whether a file with the same name already exists.
 
-## Features
-- Prompts the user for a filename.
+### Features
+- Takes the filename as a command-line argument.
+- Shows a usage message and exits with an error (exit 1) if no filename is given.
 - Checks if the filename already exists.
 - Creates the file if it does not exist.
-- Prevents accidentally overwriting existing files.
+- Never overwrites an existing file: it prints an error and exits instead.
 
-## Usage
+### Usage
 
 1. Make the script executable:
 
@@ -22,15 +23,13 @@ This Bash script creates a new file with a user-defined filename. Before creatin
    chmod +x cr_file.sh
    ```
 
-2. Run the script:
+2. Run the script with the filename:
 
    ```bash
-   ./cr_file.sh # add here the filename
+   ./cr_file.sh notes.txt
    ```
 
-3. Enter the desired filename when prompted.
-
-## Requirements
+### Requirements
 - Linux or macOS
 - Bash
 ___
@@ -46,8 +45,10 @@ Before executing the Git commands, the script asks the user for confirmation.
 
 ### Features
 
--Takes a commit message as a command-line argument.
-- Checks whether a commit message was provided.
+- Takes a commit message as a command-line argument.
+- Checks whether a commit message was provided, before asking anything.
+- Stops if there is nothing to commit.
+- Shows the changed files (`git status --short`) so you can check them.
 - Asks for confirmation before executing Git commands.
 - Uses git add . to stage all changes.
 - Uses git commit to create a commit with the provided message.
@@ -59,14 +60,14 @@ Before executing the Git commands, the script asks the user for confirmation.
 ### Usage
 
 1. Make the script executable:
-```
-chmod +x git_push.sh
+```bash
+chmod +x push_all.sh
 ```
 2. Run the script with a commit message:
+```bash
+./push_all.sh "Added new features"
 ```
-./git_push.sh "Added new features"
-```
-3. Confirm the operation by entering y or Y.
+3. Check the list of changed files, then confirm by entering y or Y.
 
 4. The script will:
 
