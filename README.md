@@ -1,98 +1,97 @@
 # Bash Tour
 
-I am currently learning Bash Scripting, so here are some very simple Scripts!
+I am currently learning Bash scripting, so here are some simple scripts!
+
+| Script | What it does |
+|---|---|
+| `cr_file.sh` | Creates new empty files |
+| `push_all.sh` | Stages, commits and pushes all changes |
+| `ssh_menu/ssh_menu.sh` | Connects to a server via an SSH menu |
+
 ___
 
 ## File Creator Script
 
 ### Description
-This Bash script creates new empty files with the filenames you pass to it. It loops over all arguments and checks for each one whether a file with the same name already exists.
+Creates new empty files with the filenames you pass to it. It checks for each one whether a file with the same name already exists.
 
 ### Features
 - Takes one or more filenames as command-line arguments.
-- Shows a usage message and exits with an error (exit 1) if no filename is given.
-- Checks if each filename already exists and prints an error if it does.
-- Creates the files that do not exist yet.
-- Goes on with the next file if there is an error, and exits with status 1 at the end.
+- Shows a usage message and exits with status 1 if no filename is given.
+- Prints an error for files that already exist and does not overwrite them.
+- Goes on with the next file after an error and exits with status 1 at the end.
 
 ### Known Issues
 - Filenames starting with `-` are not supported.
 
 ### Usage
-
-1. Make the script executable:
-
-   ```bash
-   chmod +x cr_file.sh
-   ```
-
-2. Run the script with one or more filenames:
-
-   ```bash
-   ./cr_file.sh notes.txt
-   ./cr_file.sh notes.txt todo.txt "my file.txt"
-   ```
+```bash
+chmod +x cr_file.sh
+./cr_file.sh notes.txt todo.txt "my file.txt"
+```
 
 ### Requirements
 - Linux or macOS
 - Bash
+
 ___
 
-## Git Push, Commit, Add All
+## Git Push All
 
 ### Description
-
-This Bash script automates the basic Git workflow. It stages all changes, creates a commit with a user-defined commit message and pushes the changes to the remote repository.
-
-Before executing the Git commands, the script asks the user for confirmation. On the `main` branch it shows an extra warning first.
+Automates the basic Git workflow: stage all changes, commit with your message and push. It asks for confirmation first.
 
 ### Features
-
-- Takes a commit message as a command-line argument.
-- Checks whether a commit message was provided, before asking anything.
-- Shows the current branch and asks for confirmation. On `main` it shows a warning first.
+- Takes a commit message as argument and exits with status 1 if it is missing.
+- Shows the current branch and asks for confirmation, with an extra warning on `main`.
 - Stops if there is nothing to commit.
-- Shows the changed files (`git status --short`) so you can check them.
-- Asks for a final confirmation before executing Git commands.
-- Uses `git add .` to stage all changes.
-- Uses `git commit` to create a commit with the provided message.
-- Uses `git push` to push changes to the remote repository.
-- Uses `&&` to execute commands only if the previous command was successful.
-- Cancels the operation if the user does not confirm.
-- Returns an error status (exit 1) if no commit message is provided.
+- Shows the changed files (`git status --short`) and asks for a final confirmation.
+- Runs `git add .`, `git commit` and `git push`, each only if the previous step succeeded.
+- Cancels if you do not confirm.
 
 ### Known Issues
-
-- The script does not check whether you are inside a Git repository. Outside a repository, Git prints an error, and the script then prints "Nothing to commit" and exits with 0.
+- There is no check whether you are inside a Git repository. Outside one, Git prints an error, then the script prints "Nothing to commit" and exits with status 0.
+- `git add .` stages everything in the current folder that is not listed in `.gitignore`.
 
 ### Usage
-
-1. Make the script executable:
 ```bash
 chmod +x push_all.sh
-```
-2. Run the script with a commit message:
-```bash
 ./push_all.sh "Added new features"
 ```
-3. The script shows the current branch and asks for confirmation. Enter `y` to continue. On `main` you get a warning first.
-
-4. Check the list of changed files, then confirm again with `y` or `Y`.
-
-5. The script does the following:
-
-- Stage all changes.
-
-- Create a commit.
-
-- Push the commit to the remote repository.
-
-If you enter anything other than `y` or `Y` at the final confirmation, the operation is cancelled.
+Enter `y` at the first question. The final question accepts `y` or `Y`.
 
 ### Requirements
-
 - Linux or macOS
-- Bash
-- Git
-- An initialized Git repository
-- A configured remote repository
+- Bash, Git
+- A Git repository with a configured remote
+
+___
+
+## SSH Menu
+
+### Description
+Shows my servers in a menu and connects to the selected one via SSH.
+
+### Features
+- Reads the server list from a `.env` file, which is not committed.
+- Checks with `ping` if the host is reachable before connecting.
+- Prints an error on invalid input or an unreachable host.
+
+### Known Issues
+- Servers that block ping are reported as not reachable.
+
+### Usage
+```bash
+cd ssh_menu
+cp .env.example .env    # then add your servers
+chmod +x ssh_menu.sh
+./ssh_menu.sh
+```
+Format in `.env`, one server per line, ending with a newline:
+```
+1=user@192.0.2.10,server_name
+```
+
+### Requirements
+- Linux or macOS
+- Bash, ssh, ping
